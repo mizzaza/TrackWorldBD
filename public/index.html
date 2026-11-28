@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TrackWorld | Todos tus paquetes en un solo lugar</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="encabezado">
+    <a href="#inicio"><img id="logo" src="imagenchida/logo.svg" alt="Logo de TrackWorld: pin de ubicación con globo terráqueo"></a>
+    <input type="checkbox" id="menu-toggle" class="menu-toggle">
+    <label for="menu-toggle" class="menu-boton" aria-label="Abrir menú">☰</label>
+    <nav class="menu" aria-label="Navegación principal">
+      <a href="#inicio">Inicio</a>
+      <a href="#beneficios">Beneficios</a>
+      <a href="#como-funciona">Cómo funciona</a>
+      <a href="#empresas">Empresas</a>
+      <a href="#contacto">Contacto</a>
+      <a href="/usuarios">Usuarios</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="inicio" class="hero">
+      <div class="hero-texto">
+        <h1>¿Dónde anda mi paquete?</h1>
+        <p>Deja de brincar de página en página. Todas tus paqueterías en una sola app, en tiempo real.</p>
+        <a class="boton-primario" href="#contacto">Descárgala gratis</a>
+        <a class="boton-secundario" href="#como-funciona">Ver cómo funciona</a>
+      </div>
+      <img class="hero-img" src="imagenchida/app.svg" alt="Pantalla principal de la app TrackWorld con mapa y tarjetas de paquetes">
+    </section>
+
+    <section id="beneficios" class="seccion">
+      <h2>Beneficios</h2>
+      <div class="tarjetas">
+        <article class="tarjeta"><h3>Tiempo real</h3><p>Ve en el mapa por dónde va tu envío sin actualizar nada.</p></article>
+        <article class="tarjeta"><h3>Notificaciones</h3><p>Retrasos, cambios y entregas al momento, con alertas a tu medida.</p></article>
+        <article class="tarjeta"><h3>+50 paqueterías</h3><p>DHL, FedEx, Estafeta y más, todo junto en un solo lugar.</p></article>
+      </div>
+    </section>
+
+    <section id="como-funciona" class="seccion alterna">
+      <h2>Cómo funciona</h2>
+      <div class="carrusel">
+        <button class="flecha" id="prev" aria-label="Anterior">‹</button>
+        <div class="pista" id="pista">
+          <img src="imagenchida/slide1.svg" alt="Diapositiva: todos tus paquetes en un solo lugar">
+          <img src="imagenchida/slide2.svg" alt="Diapositiva: mira la ruta en el mapa">
+          <img src="imagenchida/slide3.svg" alt="Diapositiva: te avisamos si hay retrasos">
+          <img src="imagenchida/slide4.svg" alt="Diapositiva: más de 50 paqueterías juntas">
+        </div>
+        <button class="flecha" id="next" aria-label="Siguiente">›</button>
+      </div>
+      <ol class="pasos">
+        <li>Pega tu número de guía o conecta tu tienda.</li>
+        <li>TrackWorld reúne la información de tu paquetería.</li>
+        <li>Recibe avisos y mira la ruta en el mapa.</li>
+      </ol>
+    </section>
+
+    <section id="empresas" class="seccion">
+      <h2>¿Tienes tienda en línea?</h2>
+      <p>Integra TrackWorld a tu página y prueba el plan premium 30 días gratis. Incluye panel de estadísticas, soporte y botón de “Rastrear mi pedido”.</p>
+      <a class="boton-primario" href="https://www.dhl.com" target="_blank" rel="noopener">Ver ejemplo de paquetería (DHL)</a>
+    </section>
+
+    <section id="contacto" class="seccion alterna">
+      <h2>Contacto</h2>
+      <form class="formulario" action="#" method="post">
+        <label for="nombre">Nombre</label>
+        <input type="text" id="nombre" name="nombre" placeholder="Tu nombre">
+        <label for="correo">Correo</label>
+        <input type="email" id="correo" name="correo" placeholder="tucorreo@ejemplo.com">
+        <label for="mensaje">Mensaje</label>
+        <textarea id="mensaje" name="mensaje" rows="3" placeholder="¿En qué te ayudamos?"></textarea>
+        <button class="boton-primario" type="submit">Enviar</button>
+      </form>
+    </section>
+
+    <section id="usuarios" class="seccion">
+      <h2>Gestión de usuarios</h2>
+      <p class="centrado">Administra las cuentas de TrackWorld: registra usuarios nuevos, consulta la lista, edita sus datos o elimínalos.</p>
+      <p class="centrado">
+        <a class="boton-primario" href="/usuarios">Ver usuarios</a>
+        <a class="boton-secundario" href="/usuarios/crear">Registrar usuario</a>
+      </p>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <img src="imagenchida/icono.svg" alt="Ícono de la app TrackWorld" width="40" height="40">
+    <p>trackworld.mx · @trackworldmx · #YaSéDóndeVa</p>
+    <p><a href="https://www.instagram.com" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com" target="_blank" rel="noopener">Facebook</a></p>
+  </footer>
+
+  <script>
+    const pista = document.getElementById('pista');
+    document.getElementById('next').onclick = () => pista.scrollBy({left: pista.clientWidth, behavior: 'smooth'});
+    document.getElementById('prev').onclick = () => pista.scrollBy({left: -pista.clientWidth, behavior: 'smooth'});
+  </script>
+</body>
+</html>

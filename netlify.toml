@@ -1,0 +1,30 @@
+# Sitio estático (public/) + Netlify Functions (netlify/functions/) que sustituyen
+# a las páginas PHP, con la base de datos PostgreSQL de Netlify (Netlify Database).
+# No hay paso de compilación: Netlify instala las dependencias de package.json,
+# empaqueta las funciones y aplica las migraciones de netlify/database/migrations.
+[build]
+  publish = "public"
+
+[functions]
+  directory = "netlify/functions"
+
+# Las direcciones antiguas de PHP siguen funcionando (el ?id= se conserva solo).
+[[redirects]]
+  from = "/read.php"
+  to = "/usuarios"
+  status = 301
+
+[[redirects]]
+  from = "/create.php"
+  to = "/usuarios/crear"
+  status = 301
+
+[[redirects]]
+  from = "/update.php"
+  to = "/usuarios/editar"
+  status = 301
+
+[[redirects]]
+  from = "/delete.php"
+  to = "/usuarios/eliminar"
+  status = 301
